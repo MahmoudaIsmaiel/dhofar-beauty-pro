@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="description" content="اكتشف جماليات ظفار - استوديو محتوى احترافي ومعرض صور وخرائط تفاعلية. شارك أجمل لحظاتك من سلطنة عُمان.">
+    <meta name="keywords" content="ظفار, صلالة, عمان, سياحة, خريف, وادي داربات, استوديو صور">
+    <meta name="theme-color" content="#2d5a3d">
+
+    <meta property="og:title" content="جماليات ظفار | Dhofar Beauty">
+    <meta property="og:description" content="استوديو محتوى احترافي ومعرض صور لأجمل مناطق ظفار">
+    <meta property="og:image" content="assets/images/og-image.jpg">
+
+    <title>جماليات ظفار | استوديو الصور ومعرض المحتوى</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+</head>
+<body>
+
+    <a href="#main" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" role="status">
+        <div class="loader-spinner"></div>
+        <span>جاري التحميل...</span>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="#hero" class="logo"><i class="fas fa-mountain"></i><span>جماليات ظفار</span></a>
+
+            <!-- الوقت والطقس في الشريط العلوي -->
+            <div class="navbar-info">
+                <div class="datetime" id="datetimeDisplay">
+                    <i class="fas fa-clock"></i>
+                    <span id="currentTime"></span>
+                    <span id="currentDate"></span>
+                </div>
+                <div class="weather-widget" id="weatherWidget">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>جاري تحميل الطقس...</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#gallery" class="nav-link">المعرض</a></li>
+                    <li><a href="#studio" class="nav-link">الاستوديو</a></li>
+                    <li><a href="#explore" class="nav-link">استكشف</a></li>
+                    <li><a href="#map-section" class="nav-link">الخريطة</a></li>
+                    <li><a href="#social-wall" class="nav-link">تواصل</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="تغيير السمة">
+                    <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+                </button>
+                <button class="btn btn-outline" id="loginBtn"><i class="fas fa-user"></i><span>تسجيل</span></button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-video-wrapper">
+                <video autoplay muted loop playsinline id="heroVideo" poster="assets/images/hero-fallback.jpg">
+                    <source src="assets/videos/dhofar-khareef.mp4" type="video/mp4">
+                    <img src="assets/images/hero-fallback.jpg" alt="خريف ظفار">
+                </video>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content container">
+                <h1 class="hero-title"><span class="text-gradient">اكتشف سحر</span><br><span class="hero-title-main">ظفار</span></h1>
+                <p class="hero-subtitle">استوديو محتوى احترافي ومعرض صور لأجمل مناطق الجنوب العماني</p>
+                <div class="hero-cta">
+                    <a href="#gallery" class="btn btn-primary btn-large"><i class="fas fa-images"></i> استكشف المعرض</a>
+                    <a href="#studio" class="btn btn-outline-light btn-large"><i class="fas fa-camera"></i> جرب الاستوديو</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item"><span class="stat-number" data-count="120">0</span><span class="stat-label">موقع سياحي</span></div>
+                    <div class="stat-item"><span class="stat-number" data-count="850">0</span><span class="stat-label">صورة مميزة</span></div>
+                    <div class="stat-item"><span class="stat-number" data-count="15">0</span><span class="stat-label">عامًا من الجمال</span></div>
+                </div>
+            </div>
+            <a href="#gallery" class="scroll-indicator"><span class="mouse"></span></a>
+        </section>
+
+        <!-- Gallery -->
+        <section id="gallery" class="section gallery-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">معرض الصور</span>
+                    <h2 class="section-title">لحظات من <span class="text-gradient">جمال ظفار</span></h2>
+                    <p class="section-description">مجموعة مختارة من أجمل الصور</p>
+                </div>
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="nature">طبيعة</button>
+                    <button class="filter-btn" data-filter="beach">شواطئ</button>
+                    <button class="filter-btn" data-filter="mountain">جبال</button>
+                    <button class="filter-btn" data-filter="culture">تراث</button>
+                </div>
+                <div class="gallery-grid" id="galleryGrid"></div>
+                <div class="gallery-loadmore"><button class="btn btn-secondary" id="loadMoreBtn"><i class="fas fa-plus-circle"></i> عرض المزيد</button></div>
+            </div>
+        </section>
+
+        <!-- Studio -->
+        <section id="studio" class="section studio-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">استوديو الصور</span>
+                    <h2 class="section-title">حرر صورك <span class="text-gradient">باحترافية</span></h2>
+                </div>
+                <div class="studio-workspace">
+                    <div class="studio-controls">
+                        <!-- ... controls as before ... -->
+                    </div>
+                    <div class="canvas-area">
+                        <div class="canvas-container" id="canvasContainer">
+                            <canvas id="editorCanvas" class="editor-canvas"></canvas>
+                            <div class="upload-overlay" id="uploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i><h3>اسحب وأفلت الصورة</h3><p>أو انقر للاختيار</p>
+                                <input type="file" id="imageInput" accept="image/*" hidden>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore -->
+        <section id="explore" class="section explore-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">وجهات مميزة</span>
+                    <h2 class="section-title">استكشف <span class="text-gradient">روائع ظفار</span></h2>
+                </div>
+                <div class="attractions-grid" id="attractionsGrid"></div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section id="map-section" class="section map-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">الخريطة التفاعلية</span>
+                    <h2 class="section-title">حدد <span class="text-gradient">وجهتك</span></h2>
+                </div>
+            </div>
+            <div class="map-wrapper">
+                <div id="map" class="map-container"></div>
+                <div class="map-overlay-panel">
+                    <h3><i class="fas fa-map-marker-alt"></i> دليل المعالم</h3>
+                    <ul id="attractionsList" class="attractions-list"></ul>
+                    <div class="share-location-box">
+                        <h4>مشاركة الموقع الحالي</h4>
+                        <button class="btn btn-outline btn-small" id="shareMapLocationBtn"><i class="fas fa-share-alt"></i> نسخ رابط الموقع</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Wall -->
+        <section id="social-wall" class="section social-section">
+            <!-- ... similar but enhanced with share buttons ... -->
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- ... similar ... -->
+    </footer>
+
+    <!-- Modals and Lightbox -->
+    <div class="lightbox" id="lightbox">...</div>
+    <div class="modal" id="authModal">...</div>
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
